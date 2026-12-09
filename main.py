@@ -1,4 +1,5 @@
 from models import Expense
+from storage import load_expenses, save_expenses 
 
 CATEGORIES = ["Food", "Transport", "Rent", "Entertainment", "Other"]
 
@@ -21,6 +22,7 @@ def add_expense(expenses):
         return
     description = input("Description: ")
     expenses.append(Expense(date, category, amount, description))
+    save_expenses(expenses)
     print("Expense added!")
 
 
@@ -33,7 +35,7 @@ def view_expenses(expenses):
 
 
 def main():
-    expenses = []
+    expenses = load_expenses()
     running = True
     while running:
         show_menu()
